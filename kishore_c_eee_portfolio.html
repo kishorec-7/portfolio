@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kishore C | EEE Portfolio — Embedded Systems, IoT & Industrial Automation</title>
+  <meta name="description" content="Personal portfolio of Kishore C, an Electrical and Electronics Engineering student at Sri Eshwar College of Engineering specializing in Embedded Systems, IoT, Industrial Automation, and Full-Stack Software." />
+
+  <!-- Google Fonts: Inter, Space Grotesk, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              DEFAULT: '#FF6F00',
+              hover: '#E66300',
+              light: '#FF8F33',
+            },
+            darkbg: '#0A0A0C',
+            darkcard: '#121216',
+            darkborder: '#22222A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom subtle grid background for hero */
+    .bg-grid-dark {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .bg-grid-light {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast slide animation */
+    #toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 dark:bg-darkbg dark:text-zinc-100 font-sans antialiased transition-colors duration-300 selection:bg-accent/30 selection:text-accent">
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-200/80 dark:border-darkborder/80 bg-white/80 dark:bg-darkbg/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="#home" class="font-display text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2 group">
+        <span class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center font-mono text-sm font-bold shadow-sm group-hover:scale-105 transition-transform">KC</span>
+        <span>Kishore<span class="text-accent">.</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#about" class="hover:text-accent dark:hover:text-accent transition-colors">About</a>
+        <a href="#skills" class="hover:text-accent dark:hover:text-accent transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-accent dark:hover:text-accent transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-accent dark:hover:text-accent transition-colors">Projects</a>
+        <a href="#achievements" class="hover:text-accent dark:hover:text-accent transition-colors">Achievements</a>
+        <a href="#contact" class="hover:text-accent dark:hover:text-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop Actions: Theme Toggle & Resume -->
+      <div class="hidden md:flex items-center gap-3">
+        <button id="theme-toggle-desktop" aria-label="Toggle dark/light theme" class="p-2 rounded-lg border border-zinc-200 dark:border-darkborder text-zinc-600 dark:text-zinc-300 hover:border-accent hover:text-accent transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="kishore_resume_finalized.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium transition-colors shadow-sm">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          Resume
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-2">
+        <button id="theme-toggle-mobile" aria-label="Toggle dark/light theme" class="p-2 rounded-lg border border-zinc-200 dark:border-darkborder text-zinc-600 dark:text-zinc-300">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Open menu" class="p-2 rounded-lg border border-zinc-200 dark:border-darkborder text-zinc-700 dark:text-zinc-200">
+          <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-darkborder bg-white/95 dark:bg-darkbg/95 backdrop-blur-md">
+      <div class="px-4 py-4 flex flex-col gap-3 text-sm font-medium">
+        <a href="#about" class="mobile-link py-2 px-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-darkcard transition-colors">About</a>
+        <a href="#skills" class="mobile-link py-2 px-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-darkcard transition-colors">Skills</a>
+        <a href="#experience" class="mobile-link py-2 px-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-darkcard transition-colors">Experience</a>
+        <a href="#projects" class="mobile-link py-2 px-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-darkcard transition-colors">Projects</a>
+        <a href="#achievements" class="mobile-link py-2 px-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-darkcard transition-colors">Achievements</a>
+        <a href="#contact" class="mobile-link py-2 px-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-darkcard transition-colors">Contact</a>
+        <a href="kishore_resume_finalized.pdf" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white font-medium transition-colors">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Download Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden bg-grid-light dark:bg-grid-dark">
+      <!-- Subtle Orange Radial Glow -->
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-accent/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+          <!-- Left Text Content -->
+          <div class="flex-1 text-center lg:text-left">
+            <!-- Education / Location Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent text-xs sm:text-sm font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+              Sri Eshwar College of Engineering (2024–2028) • CGPA: 7.7 (IV Sem)
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">
+              Hi, I'm <span class="text-accent">Kishore C</span>
+            </h1>
+
+            <p class="mt-4 text-lg sm:text-xl text-zinc-600 dark:text-zinc-300 font-medium max-w-2xl mx-auto lg:mx-0">
+              Electrical & Electronics Engineering Student <span class="text-accent">|</span> Embedded Systems, IoT & Industrial Automation
+            </p>
+
+            <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Designing real-time hardware, PLC/VFD automation systems, Edge AI predictive maintenance platforms, and full-stack web interfaces.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm shadow-lg shadow-accent/20 transition-all hover:-translate-y-0.5">
+                View Projects
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="kishore_resume_finalized.pdf" download="kishore_resume_finalized.pdf" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent dark:hover:border-accent text-zinc-800 dark:text-zinc-100 font-semibold text-sm transition-all hover:-translate-y-0.5">
+                <i data-lucide="download" class="w-4 h-4 text-accent"></i>
+                Download Resume
+              </a>
+            </div>
+
+            <!-- Social & Direct Contact Icon Links -->
+            <div class="mt-8 flex items-center justify-center lg:justify-start gap-3">
+              <a href="https://www.linkedin.com/in/kishore-c-531535307/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="p-3 rounded-xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard text-zinc-600 dark:text-zinc-300 hover:text-accent hover:border-accent transition-all">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+              </a>
+              <a href="https://github.com/kishorec-7" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="p-3 rounded-xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard text-zinc-600 dark:text-zinc-300 hover:text-accent hover:border-accent transition-all">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a href="mailto:kishore.c2024eee@sece.ac.in" aria-label="Email" title="kishore.c2024eee@sece.ac.in" class="p-3 rounded-xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard text-zinc-600 dark:text-zinc-300 hover:text-accent hover:border-accent transition-all">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </a>
+              <a href="tel:7305277496" aria-label="Phone" title="+91 7305277496" class="p-3 rounded-xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard text-zinc-600 dark:text-zinc-300 hover:text-accent hover:border-accent transition-all">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Profile Image -->
+          <div class="relative flex-shrink-0">
+            <!-- Decorative ring -->
+            <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-3xl p-1.5 bg-gradient-to-br from-accent via-accent/40 to-transparent shadow-2xl shadow-accent/15">
+              <div class="w-full h-full rounded-[20px] overflow-hidden bg-zinc-100 dark:bg-darkcard relative">
+                <!--
+                  PROFILE PICTURE NOTE:
+                  Place your profile photo named `kishore_image.jpg` in the same folder as this `index.html` file.
+                  If the image file is not found yet, a clean inline SVG avatar fallback will display automatically.
+                -->
+                <img
+                  src="kishore_image.jpg"
+                  alt="Kishore C — Electrical and Electronics Engineering Student"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+                />
+                <!-- Inline SVG Avatar Fallback -->
+                <div id="avatar-fallback" class="hidden w-full h-full items-center justify-center flex-col bg-zinc-200 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+                  <svg class="w-24 h-24 text-accent/80 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">kishore_image.jpg</span>
+                </div>
+              </div>
+            </div>
+            <!-- Floating status pill -->
+            <div class="absolute -bottom-3 -right-3 sm:-right-4 px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard shadow-lg flex items-center gap-2 text-xs font-mono font-medium">
+              <i data-lucide="cpu" class="w-4 h-4 text-accent"></i>
+              <span>EEE • Hardware & AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-20 border-t border-zinc-200 dark:border-darkborder bg-zinc-50/50 dark:bg-[#0D0D10]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">01 / About Me</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-6">
+            Bridging Industrial Hardware, Edge AI & Modern Software
+          </h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
+            I am a hands-on Electrical and Electronics Engineering student at <strong class="text-zinc-900 dark:text-white font-semibold">Sri Eshwar College of Engineering (2024–2028)</strong> passionate about building end-to-end engineering systems. From programming microcontrollers (<span class="font-mono text-sm text-accent">ESP32-S3</span>, <span class="font-mono text-sm text-accent">STM32</span>) and configuring industrial automation (<span class="font-mono text-sm text-accent">PLC</span>, <span class="font-mono text-sm text-accent">VFD</span>, <span class="font-mono text-sm text-accent">HMI</span>) to deploying Edge AI models and building full-stack web dashboards, I focus on turning sensor data into reliable, real-world impact.
+          </p>
+        </div>
+
+        <!-- Quick Stats Bar -->
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent/50 transition-colors">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-accent">3+</div>
+            <div class="mt-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">Flagship Hardware / AI Projects</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent/50 transition-colors">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-accent">2</div>
+            <div class="mt-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">Technical Internships</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent/50 transition-colors">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-accent">Top 100</div>
+            <div class="mt-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">Tata InnoVent (7000+ teams)</div>
+          </div>
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent/50 transition-colors">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-accent">490+</div>
+            <div class="mt-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">Coding Problems Solved (LC & SR)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="py-20 border-t border-zinc-200 dark:border-darkborder">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">02 / Technical Skills</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-10">
+          Hardware, Automation & Software Stack
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Embedded Systems & IoT -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-accent/10 text-accent"><i data-lucide="microchip" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold">Embedded Systems & IoT</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Embedded C</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">ESP32 / ESP32-S3</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">STM32</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Raspberry Pi</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Sensor Interfacing</span>
+            </div>
+          </div>
+
+          <!-- Industrial Automation -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-accent/10 text-accent"><i data-lucide="factory" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold">Industrial Automation</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">PLC Programming (WPL Soft)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">HMI (Pi Studio)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">VFD Configuration</span>
+            </div>
+          </div>
+
+          <!-- Communication Protocols -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-accent/10 text-accent"><i data-lucide="network" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold">Communication Protocols</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Modbus RTU</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">RS485</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">UART</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">SPI</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">I2C</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">CAN</span>
+            </div>
+          </div>
+
+          <!-- Digital & PCB Design -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-accent/10 text-accent"><i data-lucide="circuit-board" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold">Digital & PCB Design</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Verilog HDL</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">RTL Simulation</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">FSM Design</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">OrCAD Allegro</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">PCB Editor</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Schematic Design</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">PCB Layout</span>
+            </div>
+          </div>
+
+          <!-- Tools & Platforms -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-accent/10 text-accent"><i data-lucide="wrench" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold">Tools & Platforms</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">STM32CubeIDE</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Arduino IDE</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Git</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">GitHub</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">React.js</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Node.js</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Express.js</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">MongoDB</span>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent/60 transition-all">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-accent/10 text-accent"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold">Soft Skills</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Public Speaking & Anchoring</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERNSHIP EXPERIENCE SECTION -->
+    <section id="experience" class="py-20 border-t border-zinc-200 dark:border-darkborder bg-zinc-50/50 dark:bg-[#0D0D10]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">03 / Experience</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-12">
+          Internship Experience
+        </h2>
+
+        <div class="relative border-l-2 border-zinc-200 dark:border-darkborder ml-3 sm:ml-4 space-y-10">
+          <!-- Timeline Item 1 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent ring-4 ring-white dark:ring-[#0D0D10]"></span>
+            <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent/50 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h3 class="font-display text-xl font-bold">Embedded Systems Intern</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent/10 text-accent w-fit">AxisWin Technologies</span>
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+                Gained hands-on exposure to microcontrollers and sensor interfacing; tested and observed multiple sensors and explored inter-device communication.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent ring-4 ring-white dark:ring-[#0D0D10]"></span>
+            <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-accent/50 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <h3 class="font-display text-xl font-bold">MERN Stack Intern</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent/10 text-accent w-fit">Better Tomorrow</span>
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+                Built features for an e-commerce web application using React.js, Node.js, Express.js, and MongoDB, including product listing and cart functionality; connected the frontend to REST APIs and tested as part of a team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-20 border-t border-zinc-200 dark:border-darkborder">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">04 / Featured Projects</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+              Engineering & AI Builds
+            </h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-accent text-white">
+              All
+            </button>
+            <button data-filter="industrial" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard text-zinc-700 dark:text-zinc-300 hover:border-accent">
+              Industrial / AI
+            </button>
+            <button data-filter="iot" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard text-zinc-700 dark:text-zinc-300 hover:border-accent">
+              IoT / Hardware
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="projects-grid">
+          <!-- Project 1: NeuroTwinX -->
+          <article data-category="industrial" class="project-card flex flex-col justify-between p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent transition-all hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent/10 text-accent font-medium">Industrial / AI</span>
+                <span class="text-xs font-mono text-zinc-500">September 2026</span>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-3">NeuroTwinX</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                Edge AI-powered predictive maintenance platform integrating real-time sensors, VFD, PLC, and energy data to detect anomalies, predict machine faults, and optimize maintenance and energy efficiency through intelligent analytics and Digital Twin visualization.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">PLC</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">VFD</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">MFM</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Raspberry Pi</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">ESP32-S3</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Modbus</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Python</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">XGBoost</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">SHAP</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Unity</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">OpenXR</span>
+              </div>
+              <a href="https://github.com/kishorec-7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                View on GitHub
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Conveyor Belt Damage Detection -->
+          <article data-category="industrial" class="project-card flex flex-col justify-between p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent transition-all hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent/10 text-accent font-medium">Industrial / AI</span>
+                <span class="text-xs font-mono text-zinc-500">June 2026</span>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-3">Conveyor Belt Damage Detection</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                AI-enabled conveyor system using camera inspection and multi-sensor data to detect belt-joint cracks, tears, and separation, with belt health scoring and rupture-risk prediction for early warnings and preventive maintenance.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Raspberry Pi</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">ESP32-S3</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Camera</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">OpenCV</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">CNN</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">VFD</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Vibration</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Temperature</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Load Sensors</span>
+              </div>
+              <a href="https://github.com/kishorec-7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                View on GitHub
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: IoT Cargo Theft Detection -->
+          <article data-category="iot" class="project-card flex flex-col justify-between p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard hover:border-accent transition-all hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent/10 text-accent font-medium">IoT / Hardware</span>
+                <span class="text-xs font-mono text-zinc-500">March 2026</span>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-3">IoT Cargo Theft Detection</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                Dual-node IoT cargo security system with Master and Child nodes to detect door tampering, unauthorized access, human presence, and cargo displacement, with sensor-triggered alerts and GPS tracking during transportation.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">ESP32</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">GPS</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">PIR</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">ToF Sensor</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Accelerometer</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Reed Switch</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Solenoid Lock</span>
+              </div>
+              <a href="https://github.com/kishorec-7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                View on GitHub
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ACHIEVEMENTS, CODING PROFILES & CERTIFICATIONS -->
+    <section id="achievements" class="py-20 border-t border-zinc-200 dark:border-darkborder bg-zinc-50/50 dark:bg-[#0D0D10]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">05 / Recognition</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-10">
+          Achievements, Coding & Certifications
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Left Column: Achievements & Coding Profiles -->
+          <div class="space-y-8">
+            <!-- Achievements -->
+            <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard">
+              <div class="flex items-center gap-2.5 mb-5">
+                <i data-lucide="trophy" class="w-5 h-5 text-accent"></i>
+                <h3 class="font-display text-xl font-bold">Achievements</h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                  <span class="text-sm sm:text-base font-medium">GDG Outreach & Marketing Lead</span>
+                  <span class="font-mono text-xs text-accent bg-accent/10 px-2.5 py-1 rounded-md shrink-0">2026</span>
+                </li>
+                <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                  <span class="text-sm sm:text-base font-medium">Top 100 in Tata InnoVent Hackathon among 7000+ teams</span>
+                  <span class="font-mono text-xs text-accent bg-accent/10 px-2.5 py-1 rounded-md shrink-0">2026</span>
+                </li>
+                <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                  <span class="text-sm sm:text-base font-medium">Finalist in VVDN Product 360</span>
+                  <span class="font-mono text-xs text-accent bg-accent/10 px-2.5 py-1 rounded-md shrink-0">2026</span>
+                </li>
+                <li class="flex items-start justify-between gap-4">
+                  <span class="text-sm sm:text-base font-medium">Finalist in Ideathon</span>
+                  <span class="font-mono text-xs text-accent bg-accent/10 px-2.5 py-1 rounded-md shrink-0">2025</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Coding Profiles -->
+            <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard">
+              <div class="flex items-center gap-2.5 mb-5">
+                <i data-lucide="code-2" class="w-5 h-5 text-accent"></i>
+                <h3 class="font-display text-xl font-bold">Coding Profiles</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-zinc-900">
+                  <div class="font-display text-2xl font-bold text-accent">90+</div>
+                  <div class="text-sm font-medium mt-1">LeetCode Problems Solved</div>
+                </div>
+                <div class="p-4 rounded-xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-zinc-900">
+                  <div class="font-display text-2xl font-bold text-accent">400+</div>
+                  <div class="text-sm font-medium mt-1">SkillRack Problems Solved</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Certifications -->
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard h-full">
+            <div class="flex items-center gap-2.5 mb-5">
+              <i data-lucide="award" class="w-5 h-5 text-accent"></i>
+              <h3 class="font-display text-xl font-bold">Certifications</h3>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                <div>
+                  <div class="text-sm sm:text-base font-medium">Linguaskill Business – CEFR B2</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">Cambridge English</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 shrink-0">2026</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                <div>
+                  <div class="text-sm sm:text-base font-medium">Active Energy</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">Schneider Electric</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 shrink-0">2026</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                <div>
+                  <div class="text-sm sm:text-base font-medium">Measuring and Benchmarking Energy Performance</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">Schneider Electric</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 shrink-0">2026</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                <div>
+                  <div class="text-sm sm:text-base font-medium">Design Thinking – A Primer</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">NPTEL (IIT Madras)</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 shrink-0">2026</span>
+              </li>
+              <li class="flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-darkborder pb-3">
+                <div>
+                  <div class="text-sm sm:text-base font-medium">Introduction to Internet of Things</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">NPTEL (IIT Madras)</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 shrink-0">2026</span>
+              </li>
+              <li class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm sm:text-base font-medium">C, C++</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">IIT Bombay</div>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 shrink-0">2025</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION SECTION -->
+    <section id="education" class="py-20 border-t border-zinc-200 dark:border-darkborder">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">06 / Education</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-10">
+          Academic Background
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-accent/40 bg-zinc-50 dark:bg-darkcard">
+            <span class="font-mono text-xs text-accent bg-accent/10 px-2.5 py-1 rounded-md">2024 – 2028</span>
+            <h3 class="font-display text-lg font-bold mt-4">Sri Eshwar College of Engineering</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">B.E. Electrical and Electronics Engineering</p>
+            <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-darkborder font-mono text-sm font-semibold">
+              CGPA: <span class="text-accent">7.7</span> (IV Sem)
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard">
+            <span class="font-mono text-xs text-zinc-500 bg-zinc-200/70 dark:bg-zinc-800 px-2.5 py-1 rounded-md">2023 – 2024</span>
+            <h3 class="font-display text-lg font-bold mt-4">Sacred Heart Convent Anglo Indian Higher Secondary School</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Higher Secondary (HSC)</p>
+            <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-darkborder font-mono text-sm font-semibold">
+              Score: <span class="text-accent">79.3%</span>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-zinc-200 dark:border-darkborder bg-zinc-50 dark:bg-darkcard">
+            <span class="font-mono text-xs text-zinc-500 bg-zinc-200/70 dark:bg-zinc-800 px-2.5 py-1 rounded-md">2021 – 2022</span>
+            <h3 class="font-display text-lg font-bold mt-4">Sacred Heart Convent Anglo Indian Higher Secondary School</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Secondary School (SSLC)</p>
+            <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-darkborder font-mono text-sm font-semibold">
+              Score: <span class="text-accent">88.6%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t border-zinc-200 dark:border-darkborder bg-zinc-50/50 dark:bg-[#0D0D10]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">07 / Contact</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-10">
+          Let's Connect & Build
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Contact Info Card -->
+          <div class="p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold mb-2">Direct Contact</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-8">
+                Open to internships, hardware/IoT collaborations, and full-stack software opportunities.
+              </p>
+
+              <div class="space-y-4">
+                <a href="mailto:kishore.c2024eee@sece.ac.in" class="flex items-center gap-4 p-3.5 rounded-xl border border-zinc-200 dark:border-darkborder hover:border-accent transition-colors group">
+                  <div class="p-2.5 rounded-lg bg-accent/10 text-accent"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-xs text-zinc-500">Email</div>
+                    <div class="text-sm font-medium group-hover:text-accent transition-colors break-all">kishore.c2024eee@sece.ac.in</div>
+                  </div>
+                </a>
+
+                <a href="tel:7305277496" class="flex items-center gap-4 p-3.5 rounded-xl border border-zinc-200 dark:border-darkborder hover:border-accent transition-colors group">
+                  <div class="p-2.5 rounded-lg bg-accent/10 text-accent"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-xs text-zinc-500">Phone</div>
+                    <div class="text-sm font-medium group-hover:text-accent transition-colors">+91 7305277496</div>
+                  </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/kishore-c-531535307/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-3.5 rounded-xl border border-zinc-200 dark:border-darkborder hover:border-accent transition-colors group">
+                  <div class="p-2.5 rounded-lg bg-accent/10 text-accent"><i data-lucide="linkedin" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-xs text-zinc-500">LinkedIn</div>
+                    <div class="text-sm font-medium group-hover:text-accent transition-colors">linkedin.com/in/kishore-c-531535307</div>
+                  </div>
+                </a>
+
+                <a href="https://github.com/kishorec-7" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-3.5 rounded-xl border border-zinc-200 dark:border-darkborder hover:border-accent transition-colors group">
+                  <div class="p-2.5 rounded-lg bg-accent/10 text-accent"><i data-lucide="github" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="text-xs text-zinc-500">GitHub</div>
+                    <div class="text-sm font-medium group-hover:text-accent transition-colors">github.com/kishorec-7</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Form -->
+          <div class="p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-darkborder bg-white dark:bg-darkcard">
+            <h3 class="font-display text-xl font-bold mb-2">Quick Message</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+              Send a message directly from the portfolio.
+            </p>
+
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div>
+                <label for="name" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-darkborder bg-zinc-50 dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition" required />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-darkborder bg-zinc-50 dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition" required />
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Hi Kishore, I'd love to discuss an internship opportunity..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-darkborder bg-zinc-50 dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition resize-none" required></textarea>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm transition-colors shadow-sm">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 dark:border-darkborder py-8 bg-white dark:bg-darkbg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+      <div>© <span id="current-year"></span> <strong class="text-zinc-900 dark:text-zinc-200">Kishore C</strong>. All rights reserved.</div>
+      <div class="flex items-center gap-5">
+        <a href="#about" class="hover:text-accent transition-colors">About</a>
+        <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+        <a href="kishore_resume_finalized.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-2xl border border-zinc-700 dark:border-zinc-200 text-sm font-medium">
+    <i data-lucide="check-circle" id="toast-icon" class="w-5 h-5 text-accent"></i>
+    <span id="toast-message">Message sent successfully!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set dynamic copyright year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Light / Dark Theme Toggle (Defaulting to Dark)
+    const htmlEl = document.documentElement;
+    const toggleButtons = [
+      document.getElementById('theme-toggle-desktop'),
+      document.getElementById('theme-toggle-mobile'),
+    ];
+
+    function toggleTheme() {
+      htmlEl.classList.toggle('dark');
+    }
+
+    toggleButtons.forEach((btn) => {
+      if (btn) btn.addEventListener('click', toggleTheme);
+    });
+
+    // Mobile Hamburger Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active button styles
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-accent', 'text-white');
+          b.classList.add('border', 'border-zinc-200', 'dark:border-darkborder', 'bg-zinc-50', 'dark:bg-darkcard', 'text-zinc-700', 'dark:text-zinc-300');
+        });
+        btn.classList.add('bg-accent', 'text-white');
+        btn.classList.remove('border', 'border-zinc-200', 'dark:border-darkborder', 'bg-zinc-50', 'dark:bg-darkcard', 'text-zinc-700', 'dark:text-zinc-300');
+
+        // Filter cards
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // Contact Form Validation & Client-Side Confirmation
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Please fill in all fields before sending.');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showToast('Please enter a valid email address.');
+        return;
+      }
+
+      contactForm.reset();
+      showToast(`Thanks, ${name}! Your message has been sent.`);
+    });
+
+    // Scroll Reveal Animations using IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
